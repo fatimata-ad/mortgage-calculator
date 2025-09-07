@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculateur de prêt hypothécaire</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <h2>Calculateur de prêt hypothécaire</h2>
+
+    <form id="loanForm">
+      <label for="amount">Montant du prêt (€) :</label>
+      <input type="number" id="amount" required /><br /><br />
+
+      <label for="rate">Taux d'intérêt annuel (%) :</label>
+      <input type="number" id="rate" step="0.01" required /><br /><br />
+
+      <label for="years">Durée (années) :</label>
+      <input type="number" id="years" required /><br /><br />
+
+      <button type="submit">Calculer</button>
+    </form>
+
+    <h3>Résultat :</h3>
+    <p id="resultat"></p>
+
+    <script>
+      document
+        .getElementById("loanForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          const P = parseFloat(document.getElementById("amount").value);
+          const tauxAnnuel = parseFloat(document.getElementById("rate").value);
+          const annees = parseInt(document.getElementById("years").value);
+
+          if (isNaN(P) || P <= 0) {
+            alert("Veuillez entrer un montant de prêt valide et positif.");
+            return;
+          }
+          if (isNaN(tauxAnnuel) || tauxAnnuel <= 0) {
+            alert(
+              "Veuillez entrer un taux d'intérêt annuel valide et positif."
+            );
+            return;
+          }
+          if (isNaN(annees) || annees <= 0) {
+            alert("Veuillez entrer une durée en années valide et positive.");
+            return;
+          }
+
+          const r = tauxAnnuel / 100 / 12;
+          const n = annees * 12;
+
+          const M = (P * (r * Math.pow(1 + r, n))) / (Math.pow(1 + r, n) - 1);
+
+          document.getElementById("resultat").textContent =
+            "Paiement mensuel : " + M.toFixed(2) + " €";
+        });
+    </script>
+  </body>
+</html>
